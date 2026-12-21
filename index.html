@@ -1,180 +1,108 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="p-accueil">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1d1b1b">
-<title>Hitbox — bar gaming et soirées à Cayenne</title>
-<meta name="description" content="Bar gaming et soirées DJ à Cayenne, du mardi au samedi de 19 h à 1 h. Programme de la semaine, réservation de table, privatisation.">
+<title>Hitbox, bar gaming et soirées à Cayenne</title>
+<meta name="description" content="Bar gaming et soirées à Cayenne, du mardi au samedi de 19 h à 1 h. Programme, réservation de table, privatisation.">
 <link rel="icon" href="img/lunettes-clair.png">
 <link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="style.css">
+<script>try{if(sessionStorage.getItem('hbx-rideau'))document.documentElement.classList.add('arrivee')}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="menu.js" defer></script>
 </head>
 <body>
 <p class="demo">Maquette Ponti’Com pour le Hitbox, faite à partir de vos affiches et de vos vidéos Instagram</p>
 
-<!-- Ouverture : le nom monte le long du montant de la porte -->
-<header class="porte" id="haut">
-  <h1 class="montant"><img src="img/mot-clair.png" alt="Hitbox" width="886" height="233"></h1>
-  <div class="embrasure" aria-hidden="true">
-    <canvas id="scene"></canvas>
-    <img class="repli" src="img/lunettes-clair.png" alt="">
-  </div>
-  <div class="accroche">
-    <p class="pas-pareil">Le bar qu’est pas pareil.</p>
-    <p class="infos-courtes">Consoles, baby-foot et DJ.<br>Du mardi au samedi, 19 h – 1 h.<br>20 avenue Jean Galmot, Cayenne.</p>
-  </div>
-  <div class="seuil-action"><a class="bouton" href="#reserver">Réserver une table</a></div>
-  <nav class="menu seuil" data-ts-menu aria-label="Navigation">
-    <a href="#haut" rel="home"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
-    <a href="#semaine">Programme</a>
-    <a href="#jouer">Jouer</a>
-    <a href="#galerie">Galerie</a>
-    <a href="#privatiser">Privatiser</a>
-    <a href="#venir">Venir</a>
-    <a href="https://ig.me/m/hitboxbar" data-ts-keep>Écrire</a>
+<header class="barre">
+  <nav class="menu" data-ts-menu aria-label="Navigation">
+    <a href="index.html" rel="home"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
+    <a href="programme.html">Programme</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="privatiser.html">Privatiser</a>
+    <a href="infos.html">Infos pratiques</a>
+    <a class="vers-resa" href="reserver.html" data-ts-keep>Réserver</a>
   </nav>
 </header>
 
-<main>
-  <!-- Occasion : la prochaine soirée -->
-  <section class="ce-soir" id="ce-soir" aria-labelledby="ce-soir-titre">
-    <figure class="affiche"><img src="img/g-danse.jpg" alt="Couples qui dansent un jeudi soir au Hitbox" loading="lazy"></figure>
-    <div class="ce-soir-texte">
-      <p class="quand">Chaque jeudi, dès 20 h</p>
-      <h2 id="ce-soir-titre" class="gros">Le jeudi, on danse&nbsp;!</h2>
-      <p>Salsa, bachata, kizomba, et peut-être quelques surprises. L’initiation de 20 h à 21 h est gratuite et ouverte à tous les niveaux, ensuite la piste est à vous.</p>
-      <a class="bouton" href="#reserver" data-soiree="jeu">Réserver une table jeudi</a>
+<main id="contenu">
+
+<section class="porte" aria-labelledby="titre-accueil">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <img class="repli" src="img/lunettes-clair.png" alt="" aria-hidden="true">
+  <h1 class="montant" id="titre-accueil"><img src="img/mot-clair.png" alt="Hitbox" width="886" height="233"></h1>
+  <div class="accroche">
+    <p class="pas-pareil">Le bar qu’est pas pareil.</p>
+    <p class="infos-courtes">Consoles, baby-foot, scène et DJ.<br>Du mardi au samedi, 19 h – 1 h, avenue Jean Galmot à Cayenne.</p>
+    <div class="actions">
+      <a class="bouton" href="reserver.html">Réserver une table</a>
+      <a class="lien-fort" href="programme.html">Voir le programme</a>
     </div>
-  </section>
+  </div>
+  <p class="astuce" aria-hidden="true">Touchez les lunettes</p>
+</section>
 
-  <!-- Programme de la semaine -->
-  <section class="semaine" id="semaine" aria-labelledby="semaine-titre">
-    <h2 id="semaine-titre" class="titre-section">Toute la semaine</h2>
-    <p class="note-section">Un rendez-vous par soir. Votre équipe met à jour le programme depuis son téléphone, les soirées passées rejoignent la galerie.</p>
-    <ol class="jours" id="jours"></ol>
-  </section>
+<section class="soir" aria-labelledby="soir-titre">
+  <h2 id="soir-titre" class="titre-section">Un soir au Hitbox</h2>
+  <p class="note-section">Filmé chez vous, sur votre compte Instagram.</p>
+  <div class="trio">
+    <figure class="clip" data-vitesse="-8"><video src="video/foule.mp4" poster="video/foule.jpg" muted loop playsinline preload="none" aria-label="La salle pleine un samedi soir"></video><figcaption>Samedi, la salle est pleine</figcaption></figure>
+    <figure class="clip" data-vitesse="6"><video src="video/jam.mp4" poster="video/jam.jpg" muted loop playsinline preload="none" aria-label="Musiciens pendant l’Extra Jam"></video><figcaption>Mardi, Extra Jam</figcaption></figure>
+    <figure class="clip" data-vitesse="-4"><video src="video/danse.mp4" poster="video/danse.jpg" muted loop playsinline preload="none" aria-label="Couples qui dansent le jeudi"></video><figcaption>Jeudi, on danse</figcaption></figure>
+  </div>
+</section>
 
-  <!-- Expérience : jouer -->
-  <section class="jouer" id="jouer" aria-labelledby="jouer-titre">
-    <div class="jouer-texte">
-      <h2 id="jouer-titre" class="gros">On vient pour jouer aussi</h2>
-      <p>Consoles en libre accès, baby-foot, jeux de société. Tournois, blind tests et concerts selon les soirs.</p>
-      <ul class="jeux">
-        <li><b>Consoles</b> FIFA, Mario Kart, jeux de combat</li>
-        <li><b>Baby-foot</b> partie à deux ou à quatre</li>
-        <li><b>Tournois</b> inscription sur place ou par message</li>
-        <li><b>Karaoké et blind tests</b> en équipe, au micro</li>
-      </ul>
-    </div>
-    <figure class="jouer-photo"><img src="img/salle.jpg" alt="Partie de baby-foot au Hitbox" loading="lazy"></figure>
-  </section>
+<section class="semaine" aria-labelledby="semaine-titre">
+  <h2 id="semaine-titre" class="titre-section">Cette semaine</h2>
+  <ol class="jours jours-courts" id="jours" data-court></ol>
+  <a class="lien-fort" href="programme.html">Tout le programme et les affiches</a>
+</section>
 
-  <!-- Moment fort : les affiches défilent -->
-  <section class="affiches" id="affiches" aria-labelledby="affiches-titre">
-    <h2 id="affiches-titre" class="titre-section">Les dernières affiches</h2>
-    <div class="bande" id="bande"></div>
-  </section>
+<section class="jouer" aria-labelledby="jouer-titre">
+  <div class="jouer-texte">
+    <h2 id="jouer-titre" class="gros">On vient pour jouer aussi</h2>
+    <ul class="jeux">
+      <li><b>Consoles</b> en libre accès, manettes au bar</li>
+      <li><b>Baby-foot</b> à deux ou à quatre</li>
+      <li><b>Karaoké et blind tests</b> selon les soirs</li>
+      <li><b>Jeu des dés</b> double six, la commande est offerte</li>
+    </ul>
+  </div>
+  <figure class="jouer-photo"><img data-gl src="img/salle.jpg" alt="Partie de baby-foot au Hitbox" loading="lazy" width="900" height="720"></figure>
+</section>
 
-  <!-- Réserver -->
-  <section class="reserver" id="reserver" aria-labelledby="reserver-titre">
-    <div class="reserver-tete">
-      <h2 id="reserver-titre" class="gros">Réserver une table</h2>
-      <p>Trois étapes, trente secondes. Votre billet arrive dans le téléphone et par WhatsApp, la sécurité le scanne à l’entrée.</p>
-    </div>
-    <form class="resa" id="resa" novalidate>
-      <fieldset>
-        <legend>La soirée</legend>
-        <div class="choix" id="choix-soiree"></div>
-      </fieldset>
-      <fieldset>
-        <legend>La table</legend>
-        <div class="choix" id="choix-table"></div>
-      </fieldset>
-      <fieldset>
-        <legend>L’arrivée</legend>
-        <div class="choix heures" id="choix-heure"></div>
-      </fieldset>
-      <fieldset class="coord">
-        <legend>Vos coordonnées</legend>
-        <label>Nom<input name="nom" autocomplete="name" required placeholder="Prénom Nom"></label>
-        <label>WhatsApp<input name="tel" inputmode="tel" autocomplete="tel" required placeholder="0694 00 00 00"></label>
-      </fieldset>
-      <div class="garantie">
-        <p><b>Empreinte bancaire.</b> <span id="montant-empreinte">60 €</span> garantis, rien n’est débité si vous arrivez avant 0 h 30. Annulation gratuite jusqu’à 18 h le jour même.</p>
-        <p class="petit">Dans la maquette, aucune carte n’est demandée. Sur le vrai site, la carte est saisie chez Stripe, validée par 3D Secure, et le bar ne voit jamais son numéro.</p>
-      </div>
-      <button class="bouton" type="submit">Valider la réservation</button>
-      <p class="erreur" id="resa-erreur" role="alert" hidden></p>
-    </form>
-    <div class="billet" id="billet" hidden></div>
-  </section>
+<section class="appel" aria-labelledby="appel-titre">
+  <h2 id="appel-titre" class="enorme">Une table pour ce&nbsp;soir&nbsp;?</h2>
+  <p>Trente secondes, un billet dans le téléphone, la sécurité le scanne à l’entrée.</p>
+  <a class="bouton sombre" href="reserver.html">Réserver une table</a>
+</section>
 
-  <!-- Galerie des soirées passées -->
-  <section class="galerie" id="galerie" aria-labelledby="galerie-titre">
-    <h2 id="galerie-titre" class="titre-section">Les soirées d’avant</h2>
-    <p class="note-section">Chaque soirée garde ses photos. Retrouvez-vous, partagez.</p>
-    <div class="mur" id="mur"></div>
-  </section>
-
-  <!-- Privatiser / partenaires -->
-  <section class="privatiser" id="privatiser" aria-labelledby="privatiser-titre">
-    <h2 id="privatiser-titre" class="gros">Le Hitbox rien que pour vous</h2>
-    <div class="deux">
-      <form class="demande" data-demande="privatisation">
-        <h3>Privatiser</h3>
-        <p>Anniversaire, afterwork, tournoi d’entreprise. Dites-nous la date et le nombre, on vous rappelle.</p>
-        <label>Nom<input name="nom" required autocomplete="name"></label>
-        <label>Téléphone<input name="tel" required inputmode="tel" autocomplete="tel"></label>
-        <label>Date souhaitée<input name="date" type="date"></label>
-        <label>Nombre de personnes<input name="n" inputmode="numeric"></label>
-        <button class="bouton secondaire" type="submit">Envoyer la demande</button>
-        <p class="ok" hidden>Demande envoyée. Le Hitbox vous rappelle sous 48 h.</p>
-      </form>
-      <form class="demande" data-demande="partenariat">
-        <h3>Devenir partenaire</h3>
-        <p>Marques, associations, artistes, DJ. Présentez votre projet, on regarde tout.</p>
-        <label>Structure<input name="structure" required></label>
-        <label>Courriel<input name="mail" type="email" required autocomplete="email"></label>
-        <label>Votre idée<textarea name="idee" rows="3"></textarea></label>
-        <button class="bouton secondaire" type="submit">Envoyer la proposition</button>
-        <p class="ok" hidden>Proposition envoyée. Réponse par courriel.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Venir -->
-  <section class="venir" id="venir" aria-labelledby="venir-titre">
-    <div class="venir-tete"><h2 id="venir-titre" class="gros">Venir au Hitbox</h2><img src="img/facade.jpg" alt="L’entrée du Hitbox la nuit" loading="lazy"></div>
-    <dl class="pratique">
-      <div><dt>Adresse</dt><dd>20 avenue Jean Galmot<br>97300 Cayenne</dd></div>
-      <div><dt>Horaires</dt><dd>Du mardi au samedi<br>19 h – 1 h<br><small>Fermé les 24 et 31 décembre au soir</small></dd></div>
-      <div><dt>Contact</dt><dd><a href="https://ig.me/m/hitboxbar">Message Instagram</a><br><small>Numéro du bar à confirmer</small></dd></div>
-      <div><dt>Suivre</dt><dd><a href="https://www.instagram.com/hitboxbar/">Instagram</a><br><a href="https://www.facebook.com/hitboxbar/">Facebook</a><br>TikTok</dd></div>
-    </dl>
-    <a class="bouton" href="https://www.openstreetmap.org/search?query=20%20avenue%20Jean%20Galmot%20Cayenne">Ouvrir l’itinéraire</a>
-  </section>
 </main>
 
 <footer class="pied">
-  <img src="img/lunettes-clair.png" alt="" width="160">
+  <div class="pied-haut">
+    <img src="img/mot-clair.png" alt="Hitbox" width="886" height="233" class="pied-mot">
+    <div class="pied-infos">
+      <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
+      <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a> · <a href="https://ig.me/m/hitboxbar">Écrire au bar</a></p>
+    </div>
+  </div>
   <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-  <p><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
-  <p class="petit">Maquette réalisée par Ponti’Com. Affiches et photos : Hitbox Bar.</p>
+  <p class="petit"><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · Maquette réalisée par Ponti’Com. Affiches, photos et vidéos : Hitbox Bar.</p>
 </footer>
 
-<a class="whatsapp" href="https://ig.me/m/hitboxbar" aria-label="Écrire au Hitbox sur Instagram">
-  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-</a>
+<div class="rideau" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M24 22h52L50 78z"/></svg></div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/qrcode.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="donnees.js"></script>
-<script src="app.js"></script>
+
+<script type="module" src="site.js"></script>
 <script type="module" src="scene.js"></script>
 </body>
 </html>
