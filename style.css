@@ -270,7 +270,7 @@ input::placeholder, textarea::placeholder { color: #f5f0e666; }
 .whatsapp {
   position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
   width: 3.6rem; height: 3.6rem; border-radius: 50%; display: grid; place-items: center;
-  background: #25d366; color: #fff; z-index: 50; box-shadow: 0 10px 24px -8px #000a;
+  background: var(--magenta); color: #fff; z-index: 50; box-shadow: 0 10px 24px -8px #000a;
   transition: opacity .25s, transform .25s;
 }
 .whatsapp.cache { opacity: 0; transform: scale(.6); pointer-events: none; }
