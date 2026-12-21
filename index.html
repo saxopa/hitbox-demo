@@ -4,83 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0c0c0e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hitbox">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>Hitbox — réservations (démo)</title>
-<link rel="stylesheet" href="app.css">
+<meta name="theme-color" content="#1d1b1b">
+<title>Hitbox — bar gaming et soirées à Cayenne</title>
+<meta name="description" content="Bar gaming et soirées DJ à Cayenne, du mardi au samedi de 19 h à 1 h. Programme de la semaine, réservation de table, privatisation.">
+<link rel="icon" href="img/lunettes-clair.png">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
-<div class="demo-bar">Démo Ponti’Com — soirées et réservations fictives, aucune carte enregistrée</div>
+<p class="demo">Maquette Ponti’Com pour le Hitbox, faite à partir de vos affiches et de vos vidéos Instagram</p>
 
-<main id="view-soirees" class="view is-on">
-  <header class="top">
-    <div class="brand">HITBOX</div>
-    <div class="sub">20 av. Jean Galmot, Cayenne</div>
-  </header>
-  <h1 class="h">Cette semaine</h1>
-  <div id="soirees"></div>
-</main>
-
-<main id="view-resas" class="view">
-  <header class="top"><div class="brand">HITBOX</div><div class="sub">Mes réservations</div></header>
-  <div id="resas"></div>
-</main>
-
-<main id="view-staff" class="view">
-  <header class="top"><div class="brand">HITBOX <span class="tag">STAFF</span></div>
-    <div class="sub"><span id="net" class="net"></span></div></header>
-  <div id="staff-lock" class="card">
-    <h2>Accès sécurité</h2>
-    <p class="muted">Code du soir (démo : <b>0000</b>)</p>
-    <form id="pin-form" class="row"><input id="pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="btn">Entrer</button></form>
+<!-- Ouverture : le nom monte le long du montant de la porte -->
+<header class="porte" id="haut">
+  <h1 class="montant"><img src="img/mot-clair.png" alt="Hitbox" width="886" height="233"></h1>
+  <div class="embrasure" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <img class="repli" src="img/lunettes-clair.png" alt="">
   </div>
-  <div id="staff-main" hidden>
-    <div class="card">
-      <label class="lab" for="staff-soiree">Soirée</label>
-      <select id="staff-soiree"></select>
-      <button id="dl" class="btn btn-block">Télécharger la liste sur ce téléphone</button>
-      <p id="dl-info" class="muted small"></p>
-    </div>
-    <div id="staff-live" hidden>
-      <div class="stats">
-        <div><b id="st-att">0</b><span>attendus</span></div>
-        <div><b id="st-in">0</b><span>entrés</span></div>
-        <div><b id="st-left">0</b><span>restants</span></div>
-      </div>
-      <div class="scanbox">
-        <video id="cam" playsinline muted></video>
-        <div class="aim"></div>
-        <p id="cam-hint" class="cam-hint">Caméra arrêtée</p>
-      </div>
-      <div class="row">
-        <button id="cam-btn" class="btn">Scanner</button>
-        <button id="sim-btn" class="btn ghost">Simuler un scan</button>
-      </div>
-      <form id="manual" class="row"><input id="manual-in" placeholder="Code à 6 caractères ou nom" autocomplete="off"><button class="btn ghost">OK</button></form>
-      <div id="found"></div>
-      <p id="sync" class="muted small"></p>
-      <button id="close-night" class="btn ghost btn-block">Clôturer la soirée</button>
-      <div id="noshow"></div>
-    </div>
+  <div class="accroche">
+    <p class="pas-pareil">Le bar qu’est pas pareil.</p>
+    <p class="infos-courtes">Consoles, baby-foot et DJ.<br>Du mardi au samedi, 19 h – 1 h.<br>20 avenue Jean Galmot, Cayenne.</p>
   </div>
+  <div class="seuil-action"><a class="bouton" href="#reserver">Réserver une table</a></div>
+  <nav class="menu seuil" data-ts-menu aria-label="Navigation">
+    <a href="#haut" rel="home"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
+    <a href="#semaine">Programme</a>
+    <a href="#jouer">Jouer</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#privatiser">Privatiser</a>
+    <a href="#venir">Venir</a>
+    <a href="https://wa.me/594694276930" data-ts-keep>WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Occasion : la prochaine soirée -->
+  <section class="ce-soir" id="ce-soir" aria-labelledby="ce-soir-titre">
+    <figure class="affiche"><img src="img/g-danse.jpg" alt="Couples qui dansent un jeudi soir au Hitbox" loading="lazy"></figure>
+    <div class="ce-soir-texte">
+      <p class="quand">Chaque jeudi, dès 20 h</p>
+      <h2 id="ce-soir-titre" class="gros">Le jeudi, on danse&nbsp;!</h2>
+      <p>Salsa, bachata, kizomba, et peut-être quelques surprises. L’initiation de 20 h à 21 h est gratuite et ouverte à tous les niveaux, ensuite la piste est à vous.</p>
+      <a class="bouton" href="#reserver" data-soiree="jeu">Réserver une table jeudi</a>
+    </div>
+  </section>
+
+  <!-- Programme de la semaine -->
+  <section class="semaine" id="semaine" aria-labelledby="semaine-titre">
+    <h2 id="semaine-titre" class="titre-section">Toute la semaine</h2>
+    <p class="note-section">Un rendez-vous par soir. Votre équipe met à jour le programme depuis son téléphone, les soirées passées rejoignent la galerie.</p>
+    <ol class="jours" id="jours"></ol>
+  </section>
+
+  <!-- Expérience : jouer -->
+  <section class="jouer" id="jouer" aria-labelledby="jouer-titre">
+    <div class="jouer-texte">
+      <h2 id="jouer-titre" class="gros">On vient pour jouer aussi</h2>
+      <p>Consoles en libre accès, baby-foot, jeux de société. Tournois, blind tests et concerts selon les soirs.</p>
+      <ul class="jeux">
+        <li><b>Consoles</b> FIFA, Mario Kart, jeux de combat</li>
+        <li><b>Baby-foot</b> partie à deux ou à quatre</li>
+        <li><b>Tournois</b> inscription sur place ou par WhatsApp</li>
+        <li><b>Karaoké et blind tests</b> en équipe, au micro</li>
+      </ul>
+    </div>
+    <figure class="jouer-photo"><img src="img/salle.jpg" alt="Partie de baby-foot au Hitbox" loading="lazy"></figure>
+  </section>
+
+  <!-- Moment fort : les affiches défilent -->
+  <section class="affiches" id="affiches" aria-labelledby="affiches-titre">
+    <h2 id="affiches-titre" class="titre-section">Les dernières affiches</h2>
+    <div class="bande" id="bande"></div>
+  </section>
+
+  <!-- Réserver -->
+  <section class="reserver" id="reserver" aria-labelledby="reserver-titre">
+    <div class="reserver-tete">
+      <h2 id="reserver-titre" class="gros">Réserver une table</h2>
+      <p>Trois étapes, trente secondes. Votre billet arrive dans le téléphone et par WhatsApp, la sécurité le scanne à l’entrée.</p>
+    </div>
+    <form class="resa" id="resa" novalidate>
+      <fieldset>
+        <legend>La soirée</legend>
+        <div class="choix" id="choix-soiree"></div>
+      </fieldset>
+      <fieldset>
+        <legend>La table</legend>
+        <div class="choix" id="choix-table"></div>
+      </fieldset>
+      <fieldset>
+        <legend>L’arrivée</legend>
+        <div class="choix heures" id="choix-heure"></div>
+      </fieldset>
+      <fieldset class="coord">
+        <legend>Vos coordonnées</legend>
+        <label>Nom<input name="nom" autocomplete="name" required placeholder="Prénom Nom"></label>
+        <label>WhatsApp<input name="tel" inputmode="tel" autocomplete="tel" required placeholder="0694 00 00 00"></label>
+      </fieldset>
+      <div class="garantie">
+        <p><b>Empreinte bancaire.</b> <span id="montant-empreinte">60 €</span> garantis, rien n’est débité si vous arrivez avant 0 h 30. Annulation gratuite jusqu’à 18 h le jour même.</p>
+        <p class="petit">Dans la maquette, aucune carte n’est demandée. Sur le vrai site, la carte est saisie chez Stripe, validée par 3D Secure, et le bar ne voit jamais son numéro.</p>
+      </div>
+      <button class="bouton" type="submit">Valider la réservation</button>
+      <p class="erreur" id="resa-erreur" role="alert" hidden></p>
+    </form>
+    <div class="billet" id="billet" hidden></div>
+  </section>
+
+  <!-- Galerie des soirées passées -->
+  <section class="galerie" id="galerie" aria-labelledby="galerie-titre">
+    <h2 id="galerie-titre" class="titre-section">Les soirées d’avant</h2>
+    <p class="note-section">Chaque soirée garde ses photos. Retrouvez-vous, partagez.</p>
+    <div class="mur" id="mur"></div>
+  </section>
+
+  <!-- Privatiser / partenaires -->
+  <section class="privatiser" id="privatiser" aria-labelledby="privatiser-titre">
+    <h2 id="privatiser-titre" class="gros">Le Hitbox rien que pour vous</h2>
+    <div class="deux">
+      <form class="demande" data-demande="privatisation">
+        <h3>Privatiser</h3>
+        <p>Anniversaire, afterwork, tournoi d’entreprise. Dites-nous la date et le nombre, on vous rappelle.</p>
+        <label>Nom<input name="nom" required autocomplete="name"></label>
+        <label>Téléphone<input name="tel" required inputmode="tel" autocomplete="tel"></label>
+        <label>Date souhaitée<input name="date" type="date"></label>
+        <label>Nombre de personnes<input name="n" inputmode="numeric"></label>
+        <button class="bouton secondaire" type="submit">Envoyer la demande</button>
+        <p class="ok" hidden>Demande envoyée. Le Hitbox vous rappelle sous 48 h.</p>
+      </form>
+      <form class="demande" data-demande="partenariat">
+        <h3>Devenir partenaire</h3>
+        <p>Marques, associations, artistes, DJ. Présentez votre projet, on regarde tout.</p>
+        <label>Structure<input name="structure" required></label>
+        <label>Courriel<input name="mail" type="email" required autocomplete="email"></label>
+        <label>Votre idée<textarea name="idee" rows="3"></textarea></label>
+        <button class="bouton secondaire" type="submit">Envoyer la proposition</button>
+        <p class="ok" hidden>Proposition envoyée. Réponse par courriel.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Venir -->
+  <section class="venir" id="venir" aria-labelledby="venir-titre">
+    <div class="venir-tete"><h2 id="venir-titre" class="gros">Venir au Hitbox</h2><img src="img/facade.jpg" alt="L’entrée du Hitbox la nuit" loading="lazy"></div>
+    <dl class="pratique">
+      <div><dt>Adresse</dt><dd>20 avenue Jean Galmot<br>97300 Cayenne</dd></div>
+      <div><dt>Horaires</dt><dd>Du mardi au samedi<br>19 h – 1 h<br><small>Fermé les 24 et 31 décembre au soir</small></dd></div>
+      <div><dt>Contact</dt><dd><a href="tel:+594694276930">0694 27 69 30</a><br><a href="https://wa.me/594694276930">WhatsApp</a></dd></div>
+      <div><dt>Suivre</dt><dd><a href="https://www.instagram.com/hitboxbar/">Instagram</a><br><a href="https://www.facebook.com/hitboxbar/">Facebook</a><br>TikTok</dd></div>
+    </dl>
+    <a class="bouton" href="https://www.openstreetmap.org/search?query=20%20avenue%20Jean%20Galmot%20Cayenne">Ouvrir l’itinéraire</a>
+  </section>
 </main>
 
-<div id="verdict" class="verdict" hidden></div>
+<footer class="pied">
+  <img src="img/lunettes-clair.png" alt="" width="160">
+  <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <p><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
+  <p class="petit">Maquette réalisée par Ponti’Com. Affiches et photos : Hitbox Bar.</p>
+</footer>
 
-<div id="sheet" class="sheet" aria-hidden="true"><div class="sheet-in" id="sheet-in"></div></div>
+<a class="whatsapp" href="https://wa.me/594694276930" aria-label="Écrire au Hitbox sur WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
 
-<nav class="tabs">
-  <button data-v="soirees" class="is-on">Soirées</button>
-  <button data-v="resas">Mes billets</button>
-  <button data-v="staff">Sécurité</button>
-</nav>
-
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/qrcode.js"></script>
-<script src="vendor/jsQR.js"></script>
+<script src="donnees.js"></script>
 <script src="app.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
