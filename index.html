@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hitbox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Hitbox — réservations (démo)</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar">Démo Ponti’Com — soirées et réservations fictives, aucune carte enregistrée</div>
+
+<main id="view-soirees" class="view is-on">
+  <header class="top">
+    <div class="brand">HITBOX</div>
+    <div class="sub">20 av. Jean Galmot, Cayenne</div>
+  </header>
+  <h1 class="h">Cette semaine</h1>
+  <div id="soirees"></div>
+</main>
+
+<main id="view-resas" class="view">
+  <header class="top"><div class="brand">HITBOX</div><div class="sub">Mes réservations</div></header>
+  <div id="resas"></div>
+</main>
+
+<main id="view-staff" class="view">
+  <header class="top"><div class="brand">HITBOX <span class="tag">STAFF</span></div>
+    <div class="sub"><span id="net" class="net"></span></div></header>
+  <div id="staff-lock" class="card">
+    <h2>Accès sécurité</h2>
+    <p class="muted">Code du soir (démo : <b>0000</b>)</p>
+    <form id="pin-form" class="row"><input id="pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="btn">Entrer</button></form>
+  </div>
+  <div id="staff-main" hidden>
+    <div class="card">
+      <label class="lab" for="staff-soiree">Soirée</label>
+      <select id="staff-soiree"></select>
+      <button id="dl" class="btn btn-block">Télécharger la liste sur ce téléphone</button>
+      <p id="dl-info" class="muted small"></p>
+    </div>
+    <div id="staff-live" hidden>
+      <div class="stats">
+        <div><b id="st-att">0</b><span>attendus</span></div>
+        <div><b id="st-in">0</b><span>entrés</span></div>
+        <div><b id="st-left">0</b><span>restants</span></div>
+      </div>
+      <div class="scanbox">
+        <video id="cam" playsinline muted></video>
+        <div class="aim"></div>
+        <p id="cam-hint" class="cam-hint">Caméra arrêtée</p>
+      </div>
+      <div class="row">
+        <button id="cam-btn" class="btn">Scanner</button>
+        <button id="sim-btn" class="btn ghost">Simuler un scan</button>
+      </div>
+      <form id="manual" class="row"><input id="manual-in" placeholder="Code à 6 caractères ou nom" autocomplete="off"><button class="btn ghost">OK</button></form>
+      <div id="found"></div>
+      <p id="sync" class="muted small"></p>
+      <button id="close-night" class="btn ghost btn-block">Clôturer la soirée</button>
+      <div id="noshow"></div>
+    </div>
+  </div>
+</main>
+
+<div id="verdict" class="verdict" hidden></div>
+
+<div id="sheet" class="sheet" aria-hidden="true"><div class="sheet-in" id="sheet-in"></div></div>
+
+<nav class="tabs">
+  <button data-v="soirees" class="is-on">Soirées</button>
+  <button data-v="resas">Mes billets</button>
+  <button data-v="staff">Sécurité</button>
+</nav>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
