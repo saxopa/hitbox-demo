@@ -41,13 +41,57 @@ body::after {
   background: color-mix(in srgb, var(--encre) 82%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.barre nav { display: flex; align-items: center; gap: .5rem clamp(1rem, 2.4vw, 2.25rem); width: 100%; font-weight: 650; }
-.barre a[rel=home] { margin-right: auto; }
-.barre a[rel=home] img { height: 2.1rem; width: auto; }
-.barre a[aria-current=page] { color: var(--jaune); text-decoration: none; }
-.barre .vers-resa { background: var(--jaune); color: var(--encre); padding: .55rem 1.1rem; border-radius: 999px; font-weight: 800; text-decoration: none !important; }
-.barre .ts-fold { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.barre .ts-routes[popover] { background: var(--encre-2); color: var(--craie); border: 0; border-radius: 14px; padding: 1rem 1.25rem; }
+.barre { gap: clamp(1rem, 2.4vw, 2.25rem); }
+.maison { margin-right: auto; }
+.maison img { height: 2.1rem; width: auto; }
+.liens { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-weight: 650; }
+.liens a { text-decoration: none; }
+.liens a:hover { text-decoration: underline; }
+.liens a[aria-current=page] { color: var(--jaune); }
+.vers-resa { background: var(--jaune); color: var(--encre); padding: .6rem 1.15rem; border-radius: 999px; font-weight: 800; text-decoration: none; }
+
+/* ---------- Bouton menu : deux traits qui se croisent ---------- */
+.burger {
+  display: none; align-items: center; gap: .6rem; position: relative; z-index: 61;
+  min-height: 44px; padding: 0 .25rem; background: none; border: 0; color: var(--craie);
+  font: 700 1rem/1 "Public Sans", system-ui, sans-serif; cursor: pointer;
+}
+.burger-traits { position: relative; width: 1.6rem; height: .75rem; }
+.burger-traits i { position: absolute; left: 0; right: 0; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .55s cubic-bezier(.7, 0, .2, 1), top .55s cubic-bezier(.7, 0, .2, 1), width .3s; }
+.burger-traits i:first-child { top: 0; }
+.burger-traits i:last-child { top: calc(100% - 2.5px); width: 70%; left: auto; }
+.burger:hover .burger-traits i:last-child { width: 100%; }
+.burger[aria-expanded=true] .burger-traits i { top: calc(50% - 1.25px); width: 100%; }
+.burger[aria-expanded=true] .burger-traits i:first-child { transform: rotate(135deg); }
+.burger[aria-expanded=true] .burger-traits i:last-child { transform: rotate(-135deg); }
+.burger-mot { display: inline-block; overflow: hidden; }
+@media (max-width: 900px) {
+  .liens { display: none; }
+  .burger { display: inline-flex; }
+  .vers-resa { padding: .5rem 1rem; }
+}
+
+/* ---------- Panneau plein écran ---------- */
+.panneau {
+  position: fixed; inset: 0; z-index: 60; background: var(--rouge); color: var(--craie);
+  display: grid; grid-template-rows: 1fr auto; padding: calc(var(--barre) + 2rem) var(--marge) max(2rem, env(safe-area-inset-bottom));
+  overflow: hidden; clip-path: circle(0% at var(--ox, 90%) var(--oy, 2rem));
+}
+.panneau[hidden] { display: none; }
+.panneau-liens { display: grid; align-content: center; gap: .1rem; position: relative; z-index: 1; }
+.panneau-liens a {
+  display: block; overflow: hidden; text-decoration: none; width: fit-content;
+  font-weight: 900; font-size: clamp(2.6rem, 11vw, 6.5rem); line-height: 1; letter-spacing: -.05em; padding-bottom: .06em;
+}
+.panneau-liens a span { display: inline-block; transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), color .2s; }
+.panneau-liens a:hover span, .panneau-liens a:focus-visible span { transform: translateX(.35em) skewX(-6deg); color: var(--jaune); }
+.panneau-liens a[aria-current=page] span { color: var(--jaune); }
+.panneau-liens a[href="reserver.html"]:last-child span { color: var(--encre); background: var(--jaune); padding: 0 .25em; border-radius: .15em; font-size: .6em; margin-top: .4em; letter-spacing: -.03em; }
+.panneau-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-weight: 600; position: relative; z-index: 1; }
+.panneau-tri { position: absolute; right: -8vmax; bottom: -10vmax; width: 62vmax; fill: #0000001f; pointer-events: none; }
+html.menu-ouvert .barre { z-index: 70; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.menu-ouvert .vers-resa { visibility: hidden; }
+html.menu-ouvert body::after { z-index: 59; }
 
 /* ---------- Typo ---------- */
 .bouton {

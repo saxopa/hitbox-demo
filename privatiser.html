@@ -9,25 +9,40 @@
 <meta name="description" content="Privatiser le Hitbox ou devenir partenaire.">
 <link rel="icon" href="img/lunettes-clair.png">
 <link rel="stylesheet" href="font.css">
-<link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="style.css">
 <script>try{if(sessionStorage.getItem('hbx-rideau'))document.documentElement.classList.add('arrivee')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
-<script src="menu.js" defer></script>
 </head>
 <body>
 <p class="demo">Maquette Ponti’Com pour le Hitbox, faite à partir de vos affiches et de vos vidéos Instagram</p>
 
 <header class="barre">
-  <nav class="menu" data-ts-menu aria-label="Navigation">
-    <a href="index.html" rel="home"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
+  <a href="index.html" rel="home" class="maison"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
+  <nav class="liens" aria-label="Navigation">
     <a href="programme.html">Programme</a>
     <a href="galerie.html">Galerie</a>
     <a href="privatiser.html" aria-current="page">Privatiser</a>
     <a href="infos.html">Infos pratiques</a>
-    <a class="vers-resa" href="reserver.html" data-ts-keep>Réserver</a>
   </nav>
+  <a class="vers-resa" href="reserver.html">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="panneau"><span class="burger-mot">Menu</span><span class="burger-traits" aria-hidden="true"><i></i><i></i></span></button>
 </header>
+
+<div class="panneau" id="panneau" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <nav class="panneau-liens" aria-label="Menu">
+    <a href="index.html"><span>Accueil</span></a>
+    <a href="programme.html"><span>Programme</span></a>
+    <a href="galerie.html"><span>Galerie</span></a>
+    <a href="privatiser.html" aria-current="page"><span>Privatiser</span></a>
+    <a href="infos.html"><span>Infos pratiques</span></a>
+    <a href="reserver.html"><span>Réserver une table</span></a>
+  </nav>
+  <div class="panneau-bas">
+    <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
+    <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a></p>
+  </div>
+  <svg class="panneau-tri" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 22h52L50 78z"/></svg>
+</div>
 
 <main id="contenu">
 
@@ -46,7 +61,7 @@
       <label>Date souhaitée<input name="date" type="date"></label>
       <label>Nombre de personnes<input name="n" inputmode="numeric"></label>
       <button class="bouton" type="submit">Envoyer la demande</button>
-      <p class="ok" hidden>Demande envoyée. Le Hitbox vous rappelle sous 48 h.</p>
+      <p class="ok" hidden>Demande envoyée. Le Hitbox vous rappelle.</p>
     </form>
     <form class="demande" data-demande="partenariat">
       <h2>Devenir partenaire</h2>

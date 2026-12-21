@@ -36,7 +36,7 @@ document.addEventListener('click', (e) => {
   if (!a || !gsap || reduit || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
-  if (url.pathname === location.pathname) return; // ancre ou même page
+  if (url.pathname === location.pathname) { if (a.closest('#panneau')) { e.preventDefault(); $('.burger')?.click(); } return; }
   e.preventDefault();
   try { sessionStorage.setItem('hbx-rideau', '1'); } catch {}
   gsap.set(rideau, { clipPath: 'inset(100% 0 0 0)', visibility: 'visible' });
@@ -45,6 +45,72 @@ document.addEventListener('click', (e) => {
     .to(rideau, { clipPath: 'inset(0% 0 0 0)', duration: 0.55, ease: 'expo.inOut' })
     .to(rideau.querySelector('svg'), { scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: 'back.out(2)' }, '-=0.2');
 });
+
+
+/* ---------- Menu plein écran ---------- */
+const burger = $('.burger'), panneau = $('#panneau');
+if (burger && panneau) {
+  const liens = $$('.panneau-liens a span', panneau);
+  const bas = $$('.panneau-bas > *, .panneau-tri', panneau);
+  let tl = null;
+  const ouvert = () => burger.getAttribute('aria-expanded') === 'true';
+  let o = '90% 2rem';
+  const placerOrigine = () => {
+    const r = burger.getBoundingClientRect();
+    o = `${Math.round(r.left + r.width / 2)}px ${Math.round(r.top + r.height / 2)}px`;
+  };
+  const motBurger = (t) => {
+    const m = $('.burger-mot', burger);
+    if (!gsap || reduit) { m.textContent = t; return; }
+    gsap.timeline().to(m, { yPercent: -100, opacity: 0, duration: 0.18, ease: 'power2.in' })
+      .add(() => { m.textContent = t; }).fromTo(m, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.3, ease: 'power3.out' });
+  };
+  const ouvrirMenu = () => {
+    placerOrigine();
+    panneau.hidden = false;
+    burger.setAttribute('aria-expanded', 'true');
+    html.classList.add('menu-ouvert');
+    lenis && lenis.stop();
+    document.body.style.overflow = 'hidden';
+    motBurger('Fermer');
+    if (!gsap || reduit) { panneau.style.clipPath = 'none'; liens[0]?.parentElement.focus(); return; }
+    tl && tl.kill();
+    tl = gsap.timeline()
+      .fromTo(panneau, { clipPath: `circle(0% at ${o})` }, { clipPath: `circle(150% at ${o})`, duration: 0.9, ease: 'expo.inOut' })
+      .fromTo(liens, { yPercent: 115, rotation: 6 }, { yPercent: 0, rotation: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, 0.35)
+      .fromTo('.panneau-tri', { rotation: -40, scale: 0.6, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out' }, 0.3)
+      .fromTo('.panneau-bas > *', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, 0.6)
+      .add(() => liens[0]?.parentElement.focus({ preventScroll: true }), 0.5);
+  };
+  const fermerMenu = (puis) => {
+    burger.setAttribute('aria-expanded', 'false');
+    motBurger('Menu');
+    const fin = () => {
+      panneau.hidden = true; html.classList.remove('menu-ouvert');
+      document.body.style.overflow = ''; lenis && lenis.start();
+      if (typeof puis === 'function') puis(); else burger.focus({ preventScroll: true });
+    };
+    if (!gsap || reduit) { fin(); return; }
+    placerOrigine();
+    tl && tl.kill();
+    tl = gsap.timeline({ onComplete: fin })
+      .to(liens, { yPercent: -115, duration: 0.45, stagger: 0.035, ease: 'power3.in' })
+      .to('.panneau-bas > *, .panneau-tri', { opacity: 0, duration: 0.3 }, 0)
+      .to(panneau, { clipPath: `circle(0% at ${o})`, duration: 0.7, ease: 'expo.inOut' }, 0.2);
+  };
+  burger.addEventListener('click', () => (ouvert() ? fermerMenu() : ouvrirMenu()));
+  addEventListener('keydown', (e) => {
+    if (!ouvert()) return;
+    if (e.key === 'Escape') fermerMenu();
+    if (e.key === 'Tab') { // garder le focus dans le menu
+      const f = [burger, ...$$('a', panneau)];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  addEventListener('resize', () => { if (ouvert() && innerWidth > 900) fermerMenu(); });
+}
 
 /* ---------- Vidéos : elles ne tournent qu'à l'écran ---------- */
 const vids = $$('video');
