@@ -117,7 +117,7 @@ html.menu-ouvert .vers-resa { visibility: hidden; }
 /* ---------- Accueil : la porte ---------- */
 .porte {
   min-height: 100svh; position: relative;
-  display: grid; grid-template-rows: 1fr auto auto; padding: calc(var(--barre) + 1rem) var(--marge) var(--marge);
+  display: grid; grid-template-rows: 1fr auto auto; padding: calc(var(--barre) + 1rem) var(--marge) calc(var(--marge) + 4rem);
 }
 .porte-titre { grid-row: 2; margin: 0 0 clamp(1rem, 3vw, 2rem); pointer-events: none; }
 .porte-titre img { width: min(100%, 50rem); opacity: .96; }
@@ -245,6 +245,18 @@ input::placeholder, textarea::placeholder { color: #f2ecdf66; }
 .pied { padding: clamp(3rem, 8vw, 6rem) var(--marge) 3rem; display: grid; gap: 1rem; color: var(--creme-2); font-size: .9375rem; background: linear-gradient(#12100f00, var(--nuit) 30%); }
 .pied-mot { width: min(42rem, 100%); }
 .pied-infos { display: grid; gap: .75rem; color: var(--creme); margin-bottom: 1.5rem; }
+
+/* ---------- Bouton WhatsApp, sur toutes les pages ---------- */
+.whatsapp {
+  position: fixed; z-index: 45; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 3.25rem; padding: 0 1.15rem 0 .95rem;
+  background: #25d366; color: #0b2e17; border-radius: 999px; text-decoration: none; font-weight: 800;
+  box-shadow: 0 10px 30px -10px #000c; transition: transform .2s cubic-bezier(.2, .9, .3, 1.4);
+}
+.whatsapp svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
+.whatsapp:hover { transform: translateY(-2px) scale(1.03); }
+html.menu-ouvert .whatsapp { visibility: hidden; }
+@media (max-width: 760px) { .whatsapp { padding: 0; width: 3.4rem; justify-content: center; } .whatsapp span { display: none; } }
 
 /* ---------- Rideau entre les pages ---------- */
 .rideau { position: fixed; inset: 0; z-index: 100; background: var(--rose); display: grid; place-items: center; visibility: hidden; clip-path: inset(100% 0 0 0); pointer-events: none; }
