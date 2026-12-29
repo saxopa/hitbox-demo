@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1d1b1b">
+<meta name="theme-color" content="#12100f">
 <title>Hitbox, bar gaming et soirées à Cayenne</title>
-<meta name="description" content="Bar gaming et soirées à Cayenne, du mardi au samedi de 19 h à 1 h. Programme, réservation de table, privatisation.">
+<meta name="description" content="Bar gaming et soirées à Cayenne, du mardi au samedi de 19 h à 1 h.">
 <link rel="icon" href="img/lunettes-clair.png">
 <link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="style.css">
 <script>try{if(sessionStorage.getItem('hbx-rideau'))document.documentElement.classList.add('arrivee')}catch(e){}</script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<p class="demo">Maquette Ponti’Com pour le Hitbox, faite à partir de vos affiches et de vos vidéos Instagram</p>
+<canvas id="nuage" aria-hidden="true"></canvas>
+<div class="fond" aria-hidden="true"></div>
 
 <header class="barre">
   <a href="index.html" rel="home" class="maison"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
   <nav class="liens" aria-label="Navigation">
     <a href="programme.html">Programme</a>
-    <a href="galerie.html">Galerie</a>
     <a href="privatiser.html">Privatiser</a>
     <a href="infos.html">Infos pratiques</a>
   </nav>
@@ -32,7 +32,6 @@
   <nav class="panneau-liens" aria-label="Menu">
     <a href="index.html" aria-current="page"><span>Accueil</span></a>
     <a href="programme.html"><span>Programme</span></a>
-    <a href="galerie.html"><span>Galerie</span></a>
     <a href="privatiser.html"><span>Privatiser</span></a>
     <a href="infos.html"><span>Infos pratiques</span></a>
     <a href="reserver.html"><span>Réserver une table</span></a>
@@ -46,68 +45,77 @@
 
 <main id="contenu">
 
-<section class="porte" aria-labelledby="titre-accueil">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <img class="repli" src="img/lunettes-clair.png" alt="" aria-hidden="true">
-  <h1 class="montant" id="titre-accueil"><img src="img/mot-clair.png" alt="Hitbox" width="886" height="233"></h1>
-  <div class="accroche">
-    <p class="pas-pareil">Le bar qu’il est pas pareil&nbsp;!</p>
-    <p class="infos-courtes">Consoles, baby-foot, scène et DJ.<br>Du mardi au samedi, 19 h – 1 h, avenue Jean Galmot à Cayenne.</p>
+<section class="porte" data-forme="logo" data-cote="gauche" aria-labelledby="titre-accueil">
+  <h1 id="titre-accueil" class="porte-titre"><img src="img/mot-clair.png" alt="Hitbox" width="886" height="233"></h1>
+  <div class="porte-bas">
+    <p class="slogan">Le bar qu’il est pas pareil&nbsp;!</p>
+    <p class="porte-infos">Bar gaming, scène et DJ à Cayenne.<br>Du mardi au samedi, 19 h – 1 h.</p>
     <div class="actions">
       <a class="bouton" href="reserver.html">Réserver une table</a>
-      <a class="lien-fort" href="programme.html">Voir le programme</a>
+      <a class="lien-fort" href="programme.html">Le programme</a>
     </div>
   </div>
-  <p class="astuce" aria-hidden="true">Touchez les lunettes</p>
+  <p class="astuce" aria-hidden="true"><span class="souris"></span>Touchez les particules, puis descendez</p>
 </section>
 
-<section class="soir" aria-labelledby="soir-titre">
-  <h2 id="soir-titre" class="titre-section">Un soir au Hitbox</h2>
-  <p class="note-section">Filmé chez vous, sur votre compte Instagram.</p>
-  <div class="trio">
-    <figure class="clip" data-vitesse="-8"><video src="video/foule.mp4" poster="video/foule.jpg" muted loop playsinline preload="none" aria-label="La salle pleine un samedi soir"></video><figcaption>Samedi, la salle est pleine</figcaption></figure>
-    <figure class="clip" data-vitesse="6"><video src="video/jam.mp4" poster="video/jam.jpg" muted loop playsinline preload="none" aria-label="Musiciens pendant l’Extra Jam"></video><figcaption>Mardi, Extra Jam</figcaption></figure>
-    <figure class="clip" data-vitesse="-4"><video src="video/danse.mp4" poster="video/danse.jpg" muted loop playsinline preload="none" aria-label="Couples qui dansent le jeudi"></video><figcaption>Jeudi, on danse</figcaption></figure>
+<section class="chapitre gauche" data-forme="manette" data-cote="gauche" aria-labelledby="c-jouer">
+  <div class="chapitre-texte">
+    <h2 id="c-jouer" class="titre">On vient pour jouer</h2>
+    <p>Des consoles pour jouer entre amis, un baby-foot à deux ou à quatre. La manette passe de main en main toute la soirée.</p>
+    
+  </div>
+</section>
+<section class="chapitre droite" data-forme="micro" data-cote="droite" aria-labelledby="c-chanter">
+  <div class="chapitre-texte">
+    <h2 id="c-chanter" class="titre">On reste pour chanter</h2>
+    <p>Karaoké et blind tests selon les soirs. Le dernier mercredi du mois, l’Apéro Manga reprend les génériques en chœur.</p>
+    
+  </div>
+</section>
+<section class="chapitre gauche" data-forme="vinyle" data-cote="gauche" aria-labelledby="c-danser">
+  <div class="chapitre-texte">
+    <h2 id="c-danser" class="titre">Et on finit sur la piste</h2>
+    <p>Mardi, Extra Jam avec les musiciens. Jeudi, on danse : salsa, bachata, kizomba. Vendredi, concerts et Level Up. Samedi, DJ.</p>
+    <a class="lien-fort" href="programme.html">Toute la semaine</a>
+  </div>
+</section>
+<section class="chapitre droite" data-forme="des" data-cote="droite" aria-labelledby="c-des">
+  <div class="chapitre-texte">
+    <h2 id="c-des" class="titre">Double six&nbsp;?</h2>
+    <p>Le jeu des dés du Hitbox : faites un double six, la commande est offerte.</p>
+    
+  </div>
+</section>
+<section class="chapitre gauche" data-forme="verre" data-cote="gauche" aria-labelledby="c-boire">
+  <div class="chapitre-texte">
+    <h2 id="c-boire" class="titre">Drink hard, play&nbsp;harder</h2>
+    <p>La devise est sur le logo. Le bar sert du mardi au samedi, de 19 h à 1 h.</p>
+    
+  </div>
+</section>
+<section class="semaine" data-forme="joystick" data-cote="gauche" aria-labelledby="semaine-titre">
+  <div class="semaine-boite">
+    <h2 id="semaine-titre" class="titre">Cette semaine</h2>
+    <ol class="jours" id="jours" data-court></ol>
   </div>
 </section>
 
-<section class="semaine" aria-labelledby="semaine-titre">
-  <h2 id="semaine-titre" class="titre-section">Cette semaine</h2>
-  <ol class="jours jours-courts" id="jours" data-court></ol>
-  <a class="lien-fort" href="programme.html">Tout le programme et les affiches</a>
-</section>
-
-<section class="jouer" aria-labelledby="jouer-titre">
-  <div class="jouer-texte">
-    <h2 id="jouer-titre" class="gros">On vient pour jouer aussi</h2>
-    <ul class="jeux">
-      <li><b>Consoles</b> pour jouer entre amis</li>
-      <li><b>Baby-foot</b> à deux ou à quatre</li>
-      <li><b>Karaoké et blind tests</b> selon les soirs</li>
-      <li><b>Jeu des dés</b> double six, la commande est offerte</li>
-    </ul>
-  </div>
-  <figure class="jouer-photo"><img data-gl src="img/salle.jpg" alt="Partie de baby-foot au Hitbox" loading="lazy" width="900" height="720"></figure>
-</section>
-
-<section class="appel" aria-labelledby="appel-titre">
+<section class="appel" data-forme="logo" data-cote="centre" aria-labelledby="appel-titre">
   <h2 id="appel-titre" class="enorme">Une table pour ce&nbsp;soir&nbsp;?</h2>
   <p>Trente secondes, un billet dans le téléphone, la sécurité le scanne à l’entrée.</p>
-  <a class="bouton sombre" href="reserver.html">Réserver une table</a>
+  <a class="bouton" href="reserver.html">Réserver une table</a>
 </section>
 
 </main>
 
 <footer class="pied">
-  <div class="pied-haut">
-    <img src="img/mot-clair.png" alt="Hitbox" width="886" height="233" class="pied-mot">
-    <div class="pied-infos">
-      <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
-      <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a> · <a href="https://ig.me/m/hitboxbar">Écrire au bar</a></p>
-    </div>
+  <img src="img/mot-clair.png" alt="Hitbox" width="886" height="233" class="pied-mot">
+  <div class="pied-infos">
+    <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
+    <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a> · <a href="https://ig.me/m/hitboxbar">Écrire au bar</a></p>
   </div>
-  <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-  <p class="petit"><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · Maquette réalisée par Ponti’Com. Affiches, photos et vidéos : Hitbox Bar.</p>
+  <p class="petit">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <p class="petit">Maquette Ponti’Com. Les objets en particules sont des visuels de démonstration.</p>
 </footer>
 
 <div class="rideau" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M24 22h52L50 78z"/></svg></div>
@@ -118,6 +126,6 @@
 <script src="donnees.js"></script>
 
 <script type="module" src="site.js"></script>
-<script type="module" src="scene.js"></script>
+<script type="module" src="nuage.js"></script>
 </body>
 </html>

@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1d1b1b">
+<meta name="theme-color" content="#12100f">
 <title>Infos pratiques, Hitbox Cayenne</title>
 <meta name="description" content="Adresse, horaires et contact du Hitbox à Cayenne.">
 <link rel="icon" href="img/lunettes-clair.png">
 <link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="style.css">
 <script>try{if(sessionStorage.getItem('hbx-rideau'))document.documentElement.classList.add('arrivee')}catch(e){}</script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<p class="demo">Maquette Ponti’Com pour le Hitbox, faite à partir de vos affiches et de vos vidéos Instagram</p>
+<canvas id="nuage" aria-hidden="true"></canvas>
+<div class="fond" aria-hidden="true"></div>
 
 <header class="barre">
   <a href="index.html" rel="home" class="maison"><img src="img/lunettes-clair.png" alt="Hitbox, accueil" width="120" height="56"></a>
   <nav class="liens" aria-label="Navigation">
     <a href="programme.html">Programme</a>
-    <a href="galerie.html">Galerie</a>
     <a href="privatiser.html">Privatiser</a>
     <a href="infos.html" aria-current="page">Infos pratiques</a>
   </nav>
@@ -32,7 +32,6 @@
   <nav class="panneau-liens" aria-label="Menu">
     <a href="index.html"><span>Accueil</span></a>
     <a href="programme.html"><span>Programme</span></a>
-    <a href="galerie.html"><span>Galerie</span></a>
     <a href="privatiser.html"><span>Privatiser</span></a>
     <a href="infos.html" aria-current="page"><span>Infos pratiques</span></a>
     <a href="reserver.html"><span>Réserver une table</span></a>
@@ -46,32 +45,27 @@
 
 <main id="contenu">
 
-<section class="venir" aria-labelledby="t">
-  <div class="venir-tete">
-    <h1 id="t" class="enorme">Venir au Hitbox</h1>
-    <img data-gl src="img/facade.jpg" alt="L’enseigne du Hitbox la nuit" loading="lazy" width="900" height="1125">
-  </div>
+<section class="tete-page" data-forme="joystick" data-cote="gauche" aria-labelledby="t">
+  <h1 id="t" class="enorme">Venir au Hitbox</h1>
   <dl class="pratique">
     <div><dt>Adresse</dt><dd>20 avenue Jean Galmot<br>97300 Cayenne</dd></div>
-    <div><dt>Horaires</dt><dd>Du mardi au samedi<br>19 h – 1 h<br><small>Fermé les 24 et 31 décembre au soir</small></dd></div>
+    <div><dt>Horaires</dt><dd>Du mardi au samedi, 19 h – 1 h<br><small>Fermé les 24 et 31 décembre au soir</small></dd></div>
     <div><dt>Contact</dt><dd><a href="https://ig.me/m/hitboxbar">Message Instagram</a><br><small>Numéro du bar à venir</small></dd></div>
-    <div><dt>Suivre</dt><dd><a href="https://www.instagram.com/hitboxbar/">Instagram</a><br><a href="https://www.facebook.com/hitboxbar/">Facebook</a></dd></div>
+    <div><dt>Suivre</dt><dd><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a></dd></div>
   </dl>
-  <a class="bouton sombre" href="https://www.openstreetmap.org/search?query=20%20avenue%20Jean%20Galmot%20Cayenne">Ouvrir l’itinéraire</a>
+  <a class="bouton" href="https://www.openstreetmap.org/search?query=20%20avenue%20Jean%20Galmot%20Cayenne">Ouvrir l’itinéraire</a>
 </section>
 
 </main>
 
 <footer class="pied">
-  <div class="pied-haut">
-    <img src="img/mot-clair.png" alt="Hitbox" width="886" height="233" class="pied-mot">
-    <div class="pied-infos">
-      <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
-      <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a> · <a href="https://ig.me/m/hitboxbar">Écrire au bar</a></p>
-    </div>
+  <img src="img/mot-clair.png" alt="Hitbox" width="886" height="233" class="pied-mot">
+  <div class="pied-infos">
+    <p>20 avenue Jean Galmot, Cayenne<br>Du mardi au samedi, 19 h – 1 h</p>
+    <p><a href="https://www.instagram.com/hitboxbar/">Instagram</a> · <a href="https://www.facebook.com/hitboxbar/">Facebook</a> · <a href="https://ig.me/m/hitboxbar">Écrire au bar</a></p>
   </div>
-  <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-  <p class="petit"><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a> · Maquette réalisée par Ponti’Com. Affiches, photos et vidéos : Hitbox Bar.</p>
+  <p class="petit">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <p class="petit">Maquette Ponti’Com. Les objets en particules sont des visuels de démonstration.</p>
 </footer>
 
 <div class="rideau" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M24 22h52L50 78z"/></svg></div>
@@ -82,5 +76,6 @@
 <script src="donnees.js"></script>
 
 <script type="module" src="site.js"></script>
+<script type="module" src="nuage.js"></script>
 </body>
 </html>

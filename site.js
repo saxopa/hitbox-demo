@@ -3,7 +3,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const IMG = window.HITBOX_IMAGES || { affiches: [], photos: [] };
 const PROG = window.HITBOX_PROGRAMME || [];
 const html = document.documentElement;
 const gsap = window.gsap;
@@ -112,15 +111,6 @@ if (burger && panneau) {
   addEventListener('resize', () => { if (ouvert() && innerWidth > 900) fermerMenu(); });
 }
 
-/* ---------- Vidéos : elles ne tournent qu'à l'écran ---------- */
-const vids = $$('video');
-if (vids.length) {
-  const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: on }) => {
-    if (on && !reduit) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: '120px' });
-  vids.forEach((v) => io.observe(v));
-}
-
 /* ---------- Programme ---------- */
 const auj = new Date().getDay();
 const IDS = { 2: 'mar', 3: 'mer', 4: 'jeu', 5: 'ven', 6: 'sam' };
@@ -137,12 +127,6 @@ if (jours) {
       <a class="resa-jour" href="reserver.html?soiree=${s.id}" aria-label="Réserver ${esc(s.jour)}">Réserver</a>
     </li>`).join('');
 }
-
-const bande = $('#bande');
-if (bande) bande.innerHTML = IMG.affiches.map((a) => `<figure><img data-gl src="${a.src}" alt="${esc(a.alt)}" loading="lazy" width="900" height="1125"><figcaption>${esc(a.legende)}</figcaption></figure>`).join('');
-
-const mur = $('#mur');
-if (mur) mur.innerHTML = IMG.photos.map((p) => `<figure><img data-gl src="${p.src}" alt="${esc(p.alt)}" loading="lazy">${p.legende ? `<figcaption>${esc(p.legende)}</figcaption>` : ''}</figure>`).join('');
 
 /* ---------- Réservation ---------- */
 const form = $('#resa');
@@ -222,41 +206,23 @@ $$('.demande').forEach((f) => f.addEventListener('submit', (e) => {
 
 /* ---------- Mouvement ---------- */
 if (gsap && !reduit) {
-  const mm = gsap.matchMedia();
-
-  // Titres de page : les lettres montent une à une
-  $$('.enorme, .pas-pareil').forEach((h) => {
+  // Titres : les mots montent un à un
+  $$('.enorme, .titre, .slogan').forEach((h) => {
     const mots = h.innerHTML.split(/(\s|&nbsp;)/);
     h.innerHTML = mots.map((m) => (/^(\s|&nbsp;)$/.test(m) || !m ? m : `<span class="mot"><span>${m}</span></span>`)).join('');
+    const haut = h.closest('.porte, .tete-page, .reserver');
     gsap.from(h.querySelectorAll('.mot > span'), {
-      yPercent: 110, rotation: 4, duration: 1, stagger: 0.06, ease: 'expo.out', delay: html.classList.contains('arrivee') ? 0.55 : 0.1,
-      scrollTrigger: h.closest('.porte, .tete-page, .reserver, .venir') ? undefined : { trigger: h, start: 'top 85%' },
+      yPercent: 115, rotation: 5, duration: 1.1, stagger: 0.07, ease: 'expo.out',
+      delay: haut ? (html.classList.contains('arrivee') ? 0.6 : 0.5) : 0,
+      scrollTrigger: haut ? undefined : { trigger: h, start: 'top 80%' },
     });
   });
-
-  // Vidéos en colonnes : chacune glisse à sa vitesse
-  $$('.clip[data-vitesse]').forEach((c) => {
-    gsap.fromTo(c, { yPercent: -c.dataset.vitesse }, { yPercent: +c.dataset.vitesse, ease: 'none', scrollTrigger: { trigger: c.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-
-  // Les jours arrivent comme une liste de joueurs
-  $$('.jour').forEach((j, i) => gsap.from(j, { x: i % 2 ? 40 : -40, opacity: 0, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: j, start: 'top 92%' } }));
-
-  // Affiches : la bande défile en largeur pendant qu'on descend
-  if (bande) {
-    mm.add('(min-width: 761px)', () => {
-      const dist = () => bande.scrollWidth - innerWidth;
-      gsap.to(bande, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#affiches', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-    });
-    mm.add('(max-width: 760px)', () => { html.classList.add('no-pin'); return () => html.classList.remove('no-pin'); });
-  }
-
-  // Grand appel : le fond jaune s'ouvre depuis le centre
-  const appel = $('.appel');
-  if (appel) gsap.from(appel, { clipPath: 'inset(18% 12% 18% 12% round 40px)', ease: 'none', scrollTrigger: { trigger: appel, start: 'top bottom', end: 'top 30%', scrub: true } });
-} else {
-  html.classList.add('no-pin');
+  // Texte des chapitres : il arrive avec le nouvel objet
+  $$('.chapitre-texte').forEach((c) => gsap.from(c.querySelectorAll('p, a'), {
+    y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 75%' },
+  }));
+  // Le mot Hitbox du haut recule quand on descend
+  const porte = $('.porte-titre');
+  if (porte) gsap.to(porte, { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.porte', start: 'top top', end: 'bottom top', scrub: true } });
+  $$('.jour').forEach((j, i) => gsap.from(j, { x: 40, opacity: 0, duration: 0.8, delay: i * 0.05, ease: 'expo.out', scrollTrigger: { trigger: j, start: 'top 92%' } }));
 }
-
-/* ---------- Images en WebGL : elles se plient avec la vitesse du défilement ---------- */
-if (!reduit && $('img[data-gl]')) import('./toile.js').catch(() => {});
